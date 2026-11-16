@@ -72,7 +72,6 @@ class MiniProblem(Problem):
 
             transitions[(src, sym)] = dst
 
-        # 1. Eliminate unreachable states from start_state
         reachable = set()
         queue = deque([start_state])
         reachable.add(start_state)
@@ -94,7 +93,6 @@ class MiniProblem(Problem):
             if src in reachable and dst in reachable
         }
 
-        # 2. Partition refinement (Moore's algorithm)
         F = set(s for s in reachable_states if s in reachable_accept_states)
         NF = set(s for s in reachable_states if s not in reachable_accept_states)
 
@@ -138,7 +136,6 @@ class MiniProblem(Problem):
             if not split_occurred:
                 break
 
-        # 3. Form new state names from equivalence classes
         state_to_new = {}
         for part in partitions:
             representative = min(part, key=state_sort_key)
@@ -153,7 +150,6 @@ class MiniProblem(Problem):
             if any(q in reachable_accept_states for q in reachable_states if state_to_new[q] == st)
         ]
 
-        # 4. Form transitions
         new_transitions = set()
         for (src, sym), dst in reachable_transitions.items():
             new_src = state_to_new[src]
