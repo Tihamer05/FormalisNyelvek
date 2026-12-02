@@ -1,0 +1,8 @@
+{
+  "files.associations": {
+    "*.mql": "sql"
+  },
+  "code-runner.executorMapByFileExtension": {
+    ".mql": "python -X utf8 -u \"$workspaceRoot/main.py\" \"$fullFileName\" --ast"
+  }
+}

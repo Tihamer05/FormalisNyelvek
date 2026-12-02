@@ -1,0 +1,36 @@
+start: query+
+
+query: "select"i columns "from"i NAME where? order? limit? ";"
+
+columns: "*"                        -> all_columns
+        | column ("," column)*      -> column_list
+?column: NAME | agg
+agg: AGG_FUNC "(" (NAME | STAR) ")"
+
+where: "where"i condition
+?condition: and_cond (OR and_cond)*
+?and_cond: not_cond (AND not_cond)*
+?not_cond: "not"i not_cond          -> not_op
+          | atom
+?atom: comparison | "(" condition ")"
+comparison: NAME COMP_OP value
+?value: NUMBER | STRING
+
+order: "order"i "by"i order_item ("," order_item)*
+order_item: NAME DIR?
+limit: "limit"i INT
+
+AGG_FUNC.2: "count"i | "sum"i | "avg"i | "min"i | "max"i
+COMP_OP: "=" | "!=" | "<=" | ">=" | "<" | ">"
+DIR: "asc"i | "desc"i 
+OR: "or"i 
+AND: "and"i 
+STAR: "*"
+
+NAME: /[a-zA-Z_][a-zA-Z0-9_]*/
+STRING: /"[^"\n]*"/
+NUMBER: /-?\d+(\.\d+)?/
+INT: /\d+/
+
+%ignore /\s+/
+%ignore /--[^\n]*/
